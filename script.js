@@ -217,6 +217,29 @@ function renderProfiles() {
   grid.hidden = count === 0;
 }
 
+function renderDemoSession() {
+  const role = localStorage.getItem("ruangkarya-demo-role");
+  const name = localStorage.getItem("ruangkarya-demo-name");
+  if (!name || (role !== "user" && role !== "admin")) return;
+
+  const controls = document.querySelector(".topbar-right");
+  const identity = document.createElement("span");
+  identity.className = "session-identity";
+  identity.textContent = `${name} · ${role === "admin" ? "Admin" : "Pengguna Demo"}`;
+
+  const signOut = document.createElement("button");
+  signOut.className = "button button-dark button-small";
+  signOut.type = "button";
+  signOut.textContent = "Keluar";
+  signOut.addEventListener("click", () => {
+    localStorage.removeItem("ruangkarya-demo-role");
+    localStorage.removeItem("ruangkarya-demo-name");
+    window.location.reload();
+  });
+
+  controls.replaceChildren(identity, signOut);
+}
+
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("visible");
@@ -298,3 +321,5 @@ document.addEventListener("keydown", (event) => {
 });
 
 renderProfiles();
+renderDemoSession();
+window.addEventListener("pageshow", renderDemoSession);

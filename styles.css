@@ -167,7 +167,17 @@ kbd { flex: 0 0 auto; padding: 3px 5px; border: 1px solid #e8e5de; border-radius
 .auth-switch a { margin-left: 4px; color: var(--olive); font-weight: 700; }
 .auth-status { min-height: 0; margin: 12px 0 0; color: var(--olive); font-size: 10px; line-height: 1.6; }
 .auth-status:empty { display: none; }
+.demo-accounts { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+.demo-accounts[hidden] { display: none; }
+.demo-accounts-title { margin: 0 0 9px; color: #929188; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+.demo-account-option { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 3px; background: #fff; text-align: left; cursor: pointer; }
+.demo-account-option + .demo-account-option { margin-top: 7px; }
+.demo-account-option:hover { border-color: #b7baa8; background: #f7f5f0; }
+.demo-account-option strong { color: var(--ink); font-size: 10px; }
+.demo-account-option span { grid-column: 1; color: var(--muted); font-size: 9px; }
+.demo-account-option code { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--olive); font: 10px var(--sans); }
 .auth-demo-note { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: #929188; font-size: 9px; line-height: 1.7; }
+.session-identity { color: #72736a; font-size: 10px; }
 
 @media (min-width: 1400px) { .hero { padding-right: max(13.4%, calc((100% - 1040px) / 2)); padding-left: max(14.1%, calc((100% - 1040px) / 2)); } }
 @media (max-width: 900px) {
@@ -225,6 +235,7 @@ kbd { flex: 0 0 auto; padding: 3px 5px; border: 1px solid #e8e5de; border-radius
   .auth-home-link { font-size: 9px; }
   .auth-card { padding: 28px 22px; }
   .auth-card h1 { font-size: 30px; }
+  .session-identity { max-width: 120px; text-align: right; font-size: 8px; }
   .site-footer { min-height: 100px; flex-wrap: wrap; gap: 4px 12px; padding: 18px 5%; }
   .site-footer p { order: 3; flex-basis: 100%; }
   .site-footer > span { font-size: 7px; }

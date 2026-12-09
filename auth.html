@@ -55,8 +55,21 @@
       <p class="auth-switch"><span id="auth-switch-copy">Belum punya akun?</span> <a id="auth-switch-link"
           href="auth.html?mode=signup">Buat akun</a></p>
       <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
-      <p class="auth-demo-note">Autentikasi belum dihubungkan ke backend. Formulir ini hanya demonstrasi antarmuka dan
-        tidak menyimpan atau mengirim data akun.</p>
+      <section class="demo-accounts" aria-labelledby="demo-accounts-title">
+        <p class="demo-accounts-title" id="demo-accounts-title">AKUN DEMO — PILIH UNTUK MENGISI FORM</p>
+        <button class="demo-account-option" type="button" data-demo-account="user">
+          <strong>Pengguna</strong>
+          <span>pengguna@ruangkarya.id</span>
+          <code>pengguna123</code>
+        </button>
+        <button class="demo-account-option" type="button" data-demo-account="admin">
+          <strong>Admin</strong>
+          <span>admin@ruangkarya.id</span>
+          <code>admin12345</code>
+        </button>
+      </section>
+      <p class="auth-demo-note">Akun demo hanya untuk mencoba antarmuka. Status masuk disimpan di browser ini; autentikasi
+        server dan fitur admin belum dikonfigurasi. Jangan gunakan kredensial ini untuk data nyata.</p>
     </section>
   </main>
   <script src="auth.js"></script>
